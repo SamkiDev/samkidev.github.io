@@ -1,6 +1,6 @@
 # samkidev.github.io
 
-Personal portfolio of Samalani Maluwa (SamkiDev). Plain HTML, CSS and JavaScript: no build step, no dependencies.
+Personal portfolio of Samalani Maluwa. Plain HTML, CSS and JavaScript: no build step, no dependencies.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Then open http://localhost:8790.
 | Projects (add one object per project) | `js/projects.js` |
 | Emails, LinkedIn, form endpoint, live status line, profile photo | `js/config.js` |
 | Colours (palette as CSS variables) | top of `css/styles.css` |
-| About text, achievements | `index.html` |
+| About text, skills, achievements | `index.html` |
 | Social preview image | `tools/og-image.html`, rendered to `assets/og-image.png` by `tools/make-og.js` |
 
 **Profile photo:** save it as `assets/profile.jpg` (portrait, about 960×1200), then set `profilePhoto: "assets/profile.jpg"` in `js/config.js`.
