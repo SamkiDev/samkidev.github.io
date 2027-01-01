@@ -134,8 +134,8 @@ window.PROJECTS = [
     stack: ["React", "TypeScript", "Vite", "Python", "FastAPI", "Neon Postgres", "Peach Payments", "Docker", "Render", "Vitest"],
     image: {
       src: "assets/projects/cms-tutorials",
-      alt: "CMS Tutorials sign-in page for Grades 9–12, with Learner, Parent and Teacher tabs",
-      caption: "Sign-in screen of the live app"
+      alt: "CMS Tutorials split view: a learner home with January fees paid, and the staff dashboard with monthly revenue, outstanding fees and extension requests, using fictional demo data",
+      caption: "Learner home and staff dashboard, from a local copy with fictional sample data"
     },
     links: {
       live: "https://cms-tutorials.onrender.com",
@@ -196,8 +196,8 @@ window.PROJECTS = [
     team: "Built by Samalani Maluwa",
     image: {
       src: "assets/projects/everyday",
-      alt: "Everyday landing page: \"One place for the life you are already living\", with sign-in and a short list of what the app keeps together",
-      caption: "Public landing page of the live app"
+      alt: "Everyday Today screen for a demo student, with today's tasks, COS2614 and MAT2611 deadlines, habit streaks, weekly spending in rands, and goals",
+      caption: "Today screen of a demo account on the live app"
     },
     links: { live: "https://everyday-xt0m.onrender.com", repo: "" },
     show: true
