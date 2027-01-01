@@ -57,11 +57,11 @@
     root.setAttribute("data-theme", theme);
     var next = theme === "dark" ? "light" : "dark";
     themeBtn.setAttribute("aria-label", "Switch to " + next + " theme");
-    var bg = theme === "dark" ? "#121614" : "#F4F1EA";
+    var bg = theme === "dark" ? "#1C1D20" : "#F2F4F1";
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", bg); });
     if (save) { try { localStorage.setItem("theme", theme); } catch (e) {} }
   }
-  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
   themeBtn.addEventListener("click", function () {
     applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
   });
@@ -157,7 +157,7 @@
   }
 
   function card(p) {
-    var wide = activeFilter === "all" && p.featured;
+    var wide = activeFilter === "all" && (p.id === "unipeers" || p.id === "askthuso");
     var links = [];
     if (p.links && p.links.live) {
       links.push(el("a", {
@@ -172,10 +172,11 @@
       }));
     }
     var stack = (p.stack || []).slice(0, wide ? 6 : 4);
-    return el("li", { class: "reveal project-item" + (wide ? " is-wide" : "") }, [
+    return el("li", { class: "reveal project-item" + (wide ? " is-featured" : "") }, [
       el("article", { class: "project-card", "aria-labelledby": "card-" + p.id }, [
         media(p, false),
         el("div", { class: "card-body" }, [
+          wide ? el("p", { class: "featured-tag", text: "Featured" }) : null,
           statusBadge(p),
           el("h3", { id: "card-" + p.id }, [
             el("button", { class: "card-open", type: "button", "data-project": p.id, "aria-haspopup": "dialog" }, [

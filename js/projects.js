@@ -107,7 +107,6 @@ window.PROJECTS = [
       alt: "ThutoVest home page: \"From I want to study to I can graduate\", beside a demo student's pathway with a funding gap of R92,400",
       caption: "Home page of the live demo"
     },
-    featured: true,
     links: {
       live: "https://thutovest.vercel.app",
       repo: ""
@@ -180,10 +179,10 @@ window.PROJECTS = [
     title: "Everyday",
     status: "prototype",
     statusNote: "Personal organiser · demo mode without a database",
-    context: "Personal project",
+    context: "Built for myself and a few friends",
     year: 2026,
     summary:
-      "A personal organiser for today's plan, money, studies, a journal, goals and habits. The Today screen pulls those areas together so a deadline, a habit and this week's spending sit in one view.",
+      "I built Everyday for myself and a few friends. I get busy and forget things, so it keeps today's plan, money, studies, notes, goals and habits in one place.",
     highlights: [
       "Today, Tasks, Money, Studies, Journal and Goals screens, with light and dark modes",
       "Signed-in accounts through Neon Auth, with every data query limited to that user",
