@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   siteUrl: "https://samkidev.github.io",
 
   // Shown next to the small live dot at the top of the page. Leave "" to hide it.
-  status: "Open to software internships",
+  status: "Open to internships · 2027",
 
   // Contact details. The first email is used for the mailto fallback of the contact form.
   emails: ["smaluwa5@gmail.com", "28717961@mylife.unisa.ac.za"],

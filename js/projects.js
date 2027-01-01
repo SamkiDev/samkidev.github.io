@@ -191,10 +191,15 @@ window.PROJECTS = [
       "Installable web app shell, hosted as a Node service on Render"
     ],
     honesty:
-      "Without a database the app runs as a labelled demo. Shared habit streaks, bank connections and offline editing are not in this version. The repository is private and there is no public live link yet.",
+      "Without a database the app runs as a labelled demo. Shared habit streaks, bank connections and offline editing are not in this version. The repository is private.",
     stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS 4", "Hono", "Neon Postgres", "Neon Auth", "Gemini", "Render"],
     team: "Built by Samalani Maluwa",
-    links: { live: "", repo: "" },
+    image: {
+      src: "assets/projects/everyday",
+      alt: "Everyday landing page: \"One place for the life you are already living\", with sign-in and a short list of what the app keeps together",
+      caption: "Public landing page of the live app"
+    },
+    links: { live: "https://everyday-xt0m.onrender.com", repo: "" },
     show: true
   },
   {

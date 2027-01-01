@@ -102,9 +102,8 @@
   }
 
   /* ---------- Live status and profile photo ---------- */
-  if (cfg.status) {
+  if (cfg.status && $("live-status-text")) {
     $("live-status-text").textContent = cfg.status;
-    $("live-status").hidden = false;
   }
   if (cfg.profilePhoto) {
     var img = $("about-photo-img");
@@ -172,7 +171,8 @@
       }));
     }
     var stack = (p.stack || []).slice(0, wide ? 6 : 4);
-    return el("li", { class: "reveal project-item" + (wide ? " is-featured" : "") }, [
+    var size = p.id === "unipeers" ? " is-hero" : p.id === "askthuso" ? " is-feature" : p.id === "thutovest" ? " is-wide" : "";
+    return el("li", { class: "reveal project-item" + size }, [
       el("article", { class: "project-card", "aria-labelledby": "card-" + p.id }, [
         media(p, false),
         el("div", { class: "card-body" }, [
@@ -432,6 +432,13 @@
     var hack = projects.filter(function (p) { return p.status === "hackathon"; }).length;
     var tech = {};
     projects.forEach(function (p) { (p.stack || []).forEach(function (s) { tech[s.replace(/\s+\d+$/, "")] = 1; }); });
+    var track = $("marquee-track");
+    if (track) {
+      var names = Object.keys(tech);
+      [0, 1].forEach(function () {
+        track.appendChild(el("ul", { class: "marquee-row" }, names.map(function (n) { return el("li", { text: n }); })));
+      });
+    }
     var items = [
       [String(built), "projects built"],
       [String(hack), "hackathon builds"],
@@ -440,6 +447,58 @@
     var ul = $("stats");
     items.forEach(function (it) {
       ul.appendChild(el("li", null, [el("strong", { text: it[0] }), el("span", { text: it[1] })]));
+    });
+  })();
+
+  /* ---------- Typing line and cursor grid ---------- */
+  (function () {
+    var words = ["UniPeers", "AskThuso", "ThutoVest", "Everyday", "full-stack apps"];
+    var out = $("hero-type-text");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!out || reduce.matches) return;
+    var wi = 0, ci = 0, deleting = false;
+    function tick() {
+      var word = words[wi];
+      out.textContent = word.slice(0, ci);
+      if (!deleting && ci < word.length) { ci += 1; setTimeout(tick, 70); return; }
+      if (!deleting && ci === word.length) { deleting = true; setTimeout(tick, 1400); return; }
+      if (deleting && ci > 0) { ci -= 1; setTimeout(tick, 36); return; }
+      deleting = false;
+      wi = (wi + 1) % words.length;
+      setTimeout(tick, 240);
+    }
+    tick();
+  })();
+
+  (function () {
+    var hero = document.querySelector(".hero");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!hero || reduce.matches || !window.matchMedia("(pointer: fine)").matches) return;
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--cx", ((e.clientX - r.left) / r.width * 100).toFixed(2) + "%");
+      hero.style.setProperty("--cy", ((e.clientY - r.top) / r.height * 100).toFixed(2) + "%");
+    });
+  })();
+
+  /* ---------- Card tilt ---------- */
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches || !window.matchMedia("(pointer: fine)").matches) return;
+    grid.addEventListener("pointermove", function (e) {
+      var cardEl = e.target.closest(".project-card");
+      if (!cardEl) return;
+      var r = cardEl.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      cardEl.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
+      cardEl.style.setProperty("--ry", (x * 6).toFixed(2) + "deg");
+    });
+    grid.addEventListener("pointerleave", function () {
+      grid.querySelectorAll(".project-card").forEach(function (c) {
+        c.style.setProperty("--rx", "0deg");
+        c.style.setProperty("--ry", "0deg");
+      });
     });
   })();
 
