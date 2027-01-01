@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThutoVest case study · Samalani Maluwa</title>
+  <meta name="description" content="Case study for ThutoVest, built by Team Thuto for the FNB App of the Year Hackathon 2026.">
+  <link rel="canonical" href="https://samkidev.github.io/projects/thutovest.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header case-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span class="brand-text">Samalani Maluwa</span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="case-page">
+    <div class="container">
+      <a class="case-back" href="../index.html#projects">← Back to projects</a>
+      <p class="section-kicker">Case study · October 2026 · team project</p>
+      <h1>ThutoVest</h1>
+      <p class="case-meta">FNB App of the Year Hackathon 2026 · Team Thuto · live demo with fictional data</p>
+      <p class="case-lead">ThutoVest helps a South African matric student plan from course choice to first year. Our team built it for the hackathon challenge Access to Higher Education. The live site is a prototype. Every sponsor, student and award in it is fictional.</p>
+
+      <figure class="case-figure">
+        <img src="../assets/projects/thutovest.webp" alt="ThutoVest home page beside a demo student’s pathway with a funding gap" width="1200" height="750">
+        <figcaption>Home page of the live demo</figcaption>
+      </figure>
+
+      <section class="case-block">
+        <h2>The problem</h2>
+        <p>The step from “I want to study” to a first day of class is easy to lose: course choice, deadlines, documents, and a funding gap that only shows up late. A student who is low on data may not keep a laptop open for any of that. The hackathon brief was access to higher education.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>The idea</h2>
+        <p>One plan, with a next best action, early warnings, and a funding-gap view. Verified sponsors can make an offer and pay the institution directly. Students who are low on data can follow a WhatsApp menu. The name joins “thuto”, learning in Setswana and Sesotho, with investing in a student.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>Architecture</h2>
+        <ol class="arch">
+          <li>Student or sponsor in the browser<small>React app on Vercel</small></li>
+          <li>Platform server function<small>Checks the login and applies the same rules as the app. The browser is not trusted to decide status.</small></li>
+          <li>Postgres, with row-level security<small>Supabase. Live updates go back to the open screens.</small></li>
+          <li>WhatsApp, through Twilio<small>A sandbox bot. Today it answers from one fixed demo student, not from each person’s account.</small></li>
+        </ol>
+      </section>
+
+      <section class="case-block">
+        <h2>What we built with</h2>
+        <ul class="chips" aria-label="Stack">
+          <li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS 4</li><li>Supabase</li><li>PostgreSQL</li><li>Edge Functions</li><li>Twilio WhatsApp</li><li>Vercel</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>The hard parts</h2>
+        <ul>
+          <li>Money rules that have to hold on the server: at most two sponsor bursaries, and an offer that cannot go above the gap that is left.</li>
+          <li>Under-18 students stay hidden from sponsors until a guardian consents, and a guardian co-signs an agreement.</li>
+          <li>Sponsors must not be able to verify themselves, and a message that asks a student for a fee is blocked.</li>
+          <li>The WhatsApp demo is real on a phone, and still limited: it does not yet know which student is messaging.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Decisions and trade-offs</h2>
+        <ul>
+          <li>Payment, in the prototype, only goes to the institution. Identity checks, bank checks and those payments are simulated and labelled.</li>
+          <li>Forecasts and matching are explainable rules on the student’s own data. The README says they are not machine learning.</li>
+          <li>New sign-up in the demo can stay on the device. That made the hackathon demo possible, and it is not yet a full account system.</li>
+          <li>Institution links in the study lists are real and sourced. The marketplace itself is demo data.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Outcome</h2>
+        <p>The prototype is live at thutovest.vercel.app, with demo logins for a student and a sponsor. Our team entered it in the FNB App of the Year Hackathon 2026. I am not listing a placing, because I do not have a public result to cite. The repository is private. Its commits are under the SamkiDev account, and they do not show who on the team wrote which part.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>What’s next</h2>
+        <p>The README lists what is not built yet: real sign-up on the server, WhatsApp updates for each student’s own plan, and private document storage on the server. Those are the honest next steps.</p>
+      </section>
+
+      <p class="case-note">Team Thuto: Samalani Maluwa, Reshoketswe Makhura and Tebogo Sasa. Demo figures on the live site, including the funding gap on the home page, are fictional.</p>
+
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://thutovest.vercel.app" target="_blank" rel="noopener">Open live demo</a>
+        <a class="btn btn-ghost" href="../index.html#project-thutovest">Project details</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2027 Samalani Maluwa</p>
+      <a href="../index.html" class="footer-top">Portfolio</a>
+    </div>
+  </footer>
+  <script src="../js/case.js"></script>
+</body>
+</html>

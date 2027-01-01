@@ -170,6 +170,12 @@
         "aria-label": p.title + " code on GitHub (opens in a new tab)", text: "Code ↗"
       }));
     }
+    if (p.caseStudy) {
+      links.push(el("a", {
+        class: "card-link", href: p.caseStudy,
+        "aria-label": p.title + " case study", text: "Case study"
+      }));
+    }
     var stack = (p.stack || []).slice(0, wide ? 6 : 4);
     var size = p.id === "unipeers" ? " is-hero" : p.id === "askthuso" ? " is-feature" : p.id === "thutovest" ? " is-wide" : "";
     return el("li", { class: "reveal project-item" + size }, [
@@ -283,6 +289,9 @@
       actions.push(el("a", { class: "btn btn-ghost", href: p.links.repo, target: "_blank", rel: "noopener" }, [
         icon("github"), "View code"
       ]));
+    }
+    if (p.caseStudy) {
+      actions.push(el("a", { class: "btn btn-ghost", href: p.caseStudy }, ["Read the case study"]));
     }
     if (!actions.length) {
       actions.push(el("p", { class: "status-note", text: "The code is private for now. Ask me for a walkthrough." }));
@@ -523,7 +532,7 @@
   $("year").textContent = String(new Date().getFullYear());
   renderFilters();
   renderProjects();
-  document.querySelectorAll(".section-head, .about-grid > *, .skill-card, .achievement, .contact-grid > *").forEach(function (n) {
+  document.querySelectorAll(".section-head, .about-grid > *, .skill-card, .think-card, .timeline li, .beyond-grid article, .achievement, .contact-grid > *, .terminal").forEach(function (n) {
     n.classList.add("reveal");
   });
   observeReveals(document);

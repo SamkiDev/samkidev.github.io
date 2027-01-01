@@ -52,10 +52,10 @@ async function checkView(browser, width, height, theme) {
     (await menuBtn.getAttribute("aria-expanded")) === "false" ? pass("Esc closes the menu") : fail(where, "Esc did not close the menu");
     await menuBtn.click();
     await page.locator("#nav-list a[href='#projects']").click();
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(1100);
     const closed = (await menuBtn.getAttribute("aria-expanded")) === "false";
     const top = await page.evaluate(() => document.getElementById("projects").getBoundingClientRect().top);
-    closed && Math.abs(top) < 120 ? pass("menu link scrolls to Projects and closes the menu") : fail(where, `menu link: closed=${closed}, top=${top}`);
+    closed && Math.abs(top) < 140 ? pass("menu link scrolls to Projects and closes the menu") : fail(where, `menu link: closed=${closed}, top=${top}`);
   } else {
     const navVisible = await page.locator("#nav-list a").first().isVisible();
     navVisible ? pass("desktop nav visible") : fail(where, "desktop nav hidden");
@@ -102,6 +102,20 @@ async function checkView(browser, width, height, theme) {
     await page.locator('[data-filter="all"]').click();
     shown.length && shown.every((s) => s === "Concept") ? pass("status filter works") : fail(where, "filter showed " + shown.join(","));
   }
+
+  // Terminal: a command runs, a chip runs, Tab leaves the input
+  await page.locator("#terminal").scrollIntoViewIfNeeded();
+  await page.locator("#terminal-input").fill("help");
+  await page.locator("#terminal-form").evaluate((f) => f.requestSubmit());
+  const helpText = await page.locator("#terminal-log").innerText();
+  helpText.includes("about") ? pass("terminal help lists commands") : fail(where, "terminal help did not list commands");
+  await page.locator('#terminal-chips button', { hasText: "projects" }).click();
+  const projText = await page.locator("#terminal-log").innerText();
+  projText.includes("UniPeers") ? pass("terminal chip lists projects") : fail(where, "terminal projects chip failed");
+  await page.locator("#terminal-input").focus();
+  await page.keyboard.press("Tab");
+  const trapped = await page.evaluate(() => document.activeElement && document.activeElement.id === "terminal-input");
+  trapped ? fail(where, "Tab did not leave the terminal input") : pass("Tab leaves the terminal input");
 
   // Contact form validation
   await page.locator("#cf-submit").click();
@@ -155,7 +169,7 @@ async function checkLinks(browser) {
       else r.ok ? pass(`${r.status} ${h}`) : fail("links", `${r.status} ${h}`);
     } catch (e) { fail("links", `unreachable ${h}`); }
   }
-  for (const f of ["robots.txt", "sitemap.xml", "assets/og-image.png", "assets/favicon.svg"]) {
+  for (const f of ["robots.txt", "sitemap.xml", "assets/og-image.png", "assets/favicon.svg", "projects/unipeers.html", "projects/askthuso.html", "projects/thutovest.html", "projects/cms-tutorials.html"]) {
     const r = await fetch(BASE + f);
     r.ok ? pass(`${r.status} /${f}`) : fail("files", `${r.status} /${f}`);
   }

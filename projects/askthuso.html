@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AskThuso case study · Samalani Maluwa</title>
+  <meta name="description" content="High-level case study for AskThuso, a team project that placed second at the UNISA ICT Agentic AI Hackathon 2026.">
+  <link rel="canonical" href="https://samkidev.github.io/projects/askthuso.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header case-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span class="brand-text">Samalani Maluwa</span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="case-page">
+    <div class="container">
+      <a class="case-back" href="../index.html#projects">← Back to projects</a>
+      <p class="section-kicker">Case study · 2026 · team project</p>
+      <h1>AskThuso</h1>
+      <p class="case-meta">UNISA ICT Agentic AI Hackathon 2026 · second place · no public repository</p>
+      <p class="case-lead">AskThuso is an AI caseworker that investigates unallocated UNISA student payments. Our team built it for the hackathon. This page stays high-level, because there is no public repository or live link to check against.</p>
+
+      <figure class="case-figure">
+        <img src="../assets/projects/askthuso.webp" alt="AskThuso Autonomous Operations console with actions taken without a person, an agent activity log, and switches for what the agent may do alone" width="1200" height="750">
+        <figcaption>Autonomous Operations console from the portfolio screenshot. The names and amounts on it are fictional demo data.</figcaption>
+      </figure>
+
+      <section class="case-block">
+        <h2>The problem</h2>
+        <p>A student payment can arrive and still sit unallocated. Someone in finance then has to work out whose payment it is, and what to do next. That investigation is slow when it starts from a blank queue.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>The idea</h2>
+        <p>Give that investigation to a caseworker that can look at a payment, record what it did, and hand a person a case when a person is needed. The screenshot on this portfolio shows a finance console, a case queue, and switches for what may happen without a person.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>Architecture</h2>
+        <p>Without the source, this is only the shape the demo console shows.</p>
+        <ol class="arch">
+          <li>Finance operations console<small>Operations, autonomy, case queue, alerts</small></li>
+          <li>Daily run<small>The console says AskThuso runs at 06:00 every working day</small></li>
+          <li>Authority switches<small>What the agent may do alone, including a block on posting a suspected duplicate</small></li>
+          <li>A person, when needed<small>The console counts human touches and keeps a case queue</small></li>
+        </ol>
+      </section>
+
+      <section class="case-block">
+        <h2>What we built with</h2>
+        <p>There is no public repository, so I am not listing a stack on this page. The project card on the portfolio already names tools; those names are not re-checked here against source code.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>The hard parts</h2>
+        <ul>
+          <li>A payment with missing detail should not be forced onto the wrong student.</li>
+          <li>The useful line is knowing when the caseworker should stop and ask a person.</li>
+          <li>A hackathon demo has to make that judgement visible, which is why the console shows authority switches and a case queue.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Decisions and trade-offs</h2>
+        <ul>
+          <li>The demo keeps a person in the loop: some actions wait, and a case can be opened for finance staff.</li>
+          <li>What the agent may do alone is a switch, not a hidden default.</li>
+          <li>The demo data is fictional. The screenshot is a console view, not a live university system.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Outcome</h2>
+        <p>AskThuso placed second at the UNISA ICT Agentic AI Hackathon 2026. It was a team project. There is no public repository or live link yet.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>What’s next</h2>
+        <p>A public write-up would need the team’s agreement, and a repository or demo that does not use real student payments. Until then this page stays at the level of the problem, the hackathon result, and the console screenshot.</p>
+      </section>
+
+      <p class="case-note">Team project. Every student, payment and name in the demo screenshot is fictional. I am not claiming a personal split of the work, because there is no public commit history to show it.</p>
+
+      <div class="case-actions">
+        <a class="btn btn-ghost" href="../index.html#project-askthuso">Project details</a>
+        <a class="btn btn-ghost" href="../index.html#projects">All projects</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2027 Samalani Maluwa</p>
+      <a href="../index.html" class="footer-top">Portfolio</a>
+    </div>
+  </footer>
+  <script src="../js/case.js"></script>
+</body>
+</html>

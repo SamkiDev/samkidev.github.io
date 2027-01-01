@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS Tutorials case study · Samalani Maluwa</title>
+  <meta name="description" content="Case study for CMS Tutorials, a tutoring-centre app for learners, parents and staff.">
+  <link rel="canonical" href="https://samkidev.github.io/projects/cms-tutorials.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header case-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span class="brand-text">Samalani Maluwa</span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="case-page">
+    <div class="container">
+      <a class="case-back" href="../index.html#projects">← Back to projects</a>
+      <p class="section-kicker">Case study · December 2026</p>
+      <h1>CMS Tutorials</h1>
+      <p class="case-meta">Tutoring centre · Grades 9–12 · live on Render · repository started 17 December 2026</p>
+      <p class="case-lead">A tutoring-centre app for learners, parents and teachers. It keeps learner records, monthly fees and payments, and it gives staff a dashboard. The live site holds real family data, so the screenshot here is from a local copy with fictional sample data.</p>
+
+      <figure class="case-figure">
+        <img src="../assets/projects/cms-tutorials.webp" alt="Split view of a learner home and the staff dashboard, using fictional demo data" width="1200" height="750">
+        <figcaption>Learner home and staff dashboard, from a local copy with fictional sample data</figcaption>
+      </figure>
+
+      <section class="case-block">
+        <h2>The problem</h2>
+        <p>A tutoring centre has to know who is enrolled, what each learner owes, who has paid, and who was in class. Families need a phone view of the same facts. Doing that from messages and a spreadsheet leaves fees, attendance and reminders out of step.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>The idea</h2>
+        <p>One system with two faces. Learners and parents get a phone layout for fees, check-in and extension requests. Teachers and the admin get a console for revenue, unpaid learners, extensions and attendance. The server decides the fee, the balance and whether a learner is locked.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>Architecture</h2>
+        <ol class="arch">
+          <li>Learner, parent or staff in the browser<small>React web app</small></li>
+          <li>FastAPI<small>Sign-in, fees, payments, attendance, appeals and notifications</small></li>
+          <li>Neon Postgres<small>Learner records, fees, payments and the audit of who recorded them</small></li>
+          <li>Peach Payments<small>Hosted checkout. Card details stay on Peach’s page. A signed webhook is what marks a fee paid.</small></li>
+          <li>One Render service<small>Docker image serves the web app and the API together</small></li>
+        </ol>
+      </section>
+
+      <section class="case-block">
+        <h2>What it was built with</h2>
+        <ul class="chips" aria-label="Stack">
+          <li>React</li><li>TypeScript</li><li>Vite</li><li>Python</li><li>FastAPI</li><li>Neon Postgres</li><li>Peach Payments</li><li>Docker</li><li>Render</li><li>Vitest</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>The hard parts</h2>
+        <ul>
+          <li>Fees are paid in arrears. A month is due on the learner’s payment day of the following month, and the server works out overdue status even if a daily job has not run.</li>
+          <li>A learner with an overdue fee is locked out of the rest of the app, and can still see the balance, pay, or ask for an extension. Parents are not locked, because one parent may have several children.</li>
+          <li>Coming back from the payment page does not mark a fee paid. Only a checked webhook does, and a repeated webhook changes nothing.</li>
+          <li>Check-in is tied to the class timetable, and attendance is refused when a fee is overdue.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Decisions and trade-offs</h2>
+        <ul>
+          <li>The browser never sends the amount to charge. The server works out the outstanding balance.</li>
+          <li>Card and bank details are not stored. Online payment uses Peach’s hosted page.</li>
+          <li>Online payments on the live site use the Peach sandbox, so no real card charge is taken.</li>
+          <li>The access token stays in memory. A refresh cookie is HttpOnly, so a script on the page cannot read it.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Outcome</h2>
+        <p>The app is live on Render. I am not publishing learner counts, fee totals or names from that live site. The repository is private. Its history shows commits from me and from Tebogo Sasa, so this page does not describe the work as mine alone.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>What’s next</h2>
+        <p>The README still lists grade chat as a later stage. Online payments would also need the live Peach setup before any real card payment is taken. I am not listing other plans that the repository does not state.</p>
+      </section>
+
+      <p class="case-note">Repository commits are from Samalani Maluwa and Tebogo Sasa. The screenshot uses fictional demo learners. Please do not treat the live admin screens as public.</p>
+
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://cms-tutorials.onrender.com" target="_blank" rel="noopener">Open live site</a>
+        <a class="btn btn-ghost" href="../index.html#project-cms-tutorials">Project details</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2027 Samalani Maluwa</p>
+      <a href="../index.html" class="footer-top">Portfolio</a>
+    </div>
+  </footer>
+  <script src="../js/case.js"></script>
+</body>
+</html>

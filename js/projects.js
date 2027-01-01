@@ -18,6 +18,7 @@
  *               Save two WebP files: <id>.webp (1200x750) and <id>-sm.webp (640x400).
  *   featured    true shows a bigger card in the "All" view
  *   links       { live: "", repo: "" }; leave "" for private repositories or unpublished sites
+ *   caseStudy   optional path to a case-study page, e.g. "projects/unipeers.html"
  *   show        false hides the project without deleting it
  */
 window.PROJECTS = [
@@ -47,6 +48,7 @@ window.PROJECTS = [
       caption: "Sign-in screen of the live app"
     },
     featured: true,
+    caseStudy: "projects/unipeers.html",
     links: {
       live: "https://unipeersapp.vercel.app",
       repo: ""
@@ -79,6 +81,7 @@ window.PROJECTS = [
       caption: "Autonomous Operations console after one daily cycle, running locally with fictional data"
     },
     featured: true,
+    caseStudy: "projects/askthuso.html",
     links: { live: "", repo: "" },
     show: true
   },
@@ -107,6 +110,7 @@ window.PROJECTS = [
       alt: "ThutoVest home page: \"From I want to study to I can graduate\", beside a demo student's pathway with a funding gap of R92,400",
       caption: "Home page of the live demo"
     },
+    caseStudy: "projects/thutovest.html",
     links: {
       live: "https://thutovest.vercel.app",
       repo: ""
@@ -132,6 +136,8 @@ window.PROJECTS = [
     honesty:
       "Live on Render. Online payments use the Peach Payments sandbox, so no real card charges are taken. The GitHub repository is private.",
     stack: ["React", "TypeScript", "Vite", "Python", "FastAPI", "Neon Postgres", "Peach Payments", "Docker", "Render", "Vitest"],
+    team: "Repository commits are from Samalani Maluwa and Tebogo Sasa",
+    caseStudy: "projects/cms-tutorials.html",
     image: {
       src: "assets/projects/cms-tutorials",
       alt: "CMS Tutorials split view: a learner home with January fees paid, and the staff dashboard with monthly revenue, outstanding fees and extension requests, using fictional demo data",

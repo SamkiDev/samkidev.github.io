@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-ZA" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniPeers case study · Samalani Maluwa</title>
+  <meta name="description" content="Case study for UniPeers, a study platform Samalani Maluwa founded so university students can find peers and learn together.">
+  <link rel="canonical" href="https://samkidev.github.io/projects/unipeers.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header case-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">SM</span>
+        <span class="brand-text">Samalani Maluwa</span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="case-page">
+    <div class="container">
+      <a class="case-back" href="../index.html#projects">← Back to projects</a>
+      <p class="section-kicker">Case study · 2026</p>
+      <h1>UniPeers</h1>
+      <p class="case-meta">Founder project · live prototype · repository started 25 November 2026</p>
+      <p class="case-lead">A study platform I founded so university students can find peers, join module communities and learn together. The live app is a prototype. The repository is private.</p>
+
+      <figure class="case-figure">
+        <img src="../assets/projects/unipeers.webp" alt="UniPeers sign-in page with university email and password fields beside a green welcome panel" width="1200" height="750">
+        <figcaption>Sign-in screen of the live app</figcaption>
+      </figure>
+
+      <section class="case-block">
+        <h2>The problem</h2>
+        <p>University students, including distance students, often do not have an easy way to find coursemates on the same modules and study with them. The project README describes UniPeers as a prototype for helping UNISA students find peers and learn together.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>The idea</h2>
+        <p>Give a student a university space: sign up with a university email, join module communities, ask questions, form study groups, and message peers. Pal, the study assistant, looks up the catalogue on the device. Questions the catalogue cannot match, and the explain, quiz and flashcard tools, go to Gemini through a server route.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>Architecture</h2>
+        <ol class="arch">
+          <li>Student’s browser<small>React app, installable, with a service worker for the app shell</small></li>
+          <li>Vercel<small>The web app, plus server routes for Pal, web push, keepalive and account deletion</small></li>
+          <li>Supabase<small>Email sign-in and PostgreSQL for profiles, communities, messages and resources</small></li>
+          <li>Gemini<small>Only through the server route. The API key stays off the browser.</small></li>
+        </ol>
+      </section>
+
+      <section class="case-block">
+        <h2>What I built with</h2>
+        <ul class="chips" aria-label="Stack">
+          <li>React 19</li><li>TypeScript</li><li>Vite</li><li>Supabase</li><li>PostgreSQL</li><li>Gemini</li><li>Vercel</li><li>GitHub Actions</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>The hard parts</h2>
+        <ul>
+          <li>Keeping student data behind sign-in, and limiting sign-up to an email domain that matches an active university.</li>
+          <li>Giving Pal a daily quota, and not saving the wording of those questions.</li>
+          <li>Web push: a student opts in, and iPhone only delivers it after the app is added to the Home Screen.</li>
+          <li>A free Supabase project can pause, so a scheduled keepalive calls the live app.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Decisions and trade-offs</h2>
+        <ul>
+          <li>Catalogue answers stay on the device. Only unmatched questions and the module tools use Gemini, so the paid model is not called for a simple lookup.</li>
+          <li>Pal chats stay in the browser. That is less useful across devices, and it keeps those chats off the server.</li>
+          <li>The service worker caches the app shell and does not cache Supabase or API responses.</li>
+          <li>Student-shared resource links open external sites. They are not reviewed or endorsed.</li>
+        </ul>
+      </section>
+
+      <section class="case-block">
+        <h2>Outcome</h2>
+        <p>UniPeers is live at unipeersapp.vercel.app as a prototype. I can show sign-in, module communities, Pal, and the privacy and terms pages. I do not have a public user count, and I am not quoting one.</p>
+      </section>
+
+      <section class="case-block">
+        <h2>What’s next</h2>
+        <p>The repository still calls this a prototype. A public roadmap is not published. The next work I would want is whatever real students trip over first, once more of them are using it.</p>
+      </section>
+
+      <p class="case-note">Live prototype. Sample campus notices in the app are labelled as sample data. I founded and built UniPeers; the repository commits are under my GitHub account.</p>
+
+      <div class="case-actions">
+        <a class="btn btn-primary" href="https://unipeersapp.vercel.app" target="_blank" rel="noopener">Open live demo</a>
+        <a class="btn btn-ghost" href="../index.html#project-unipeers">Project details</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2027 Samalani Maluwa</p>
+      <a href="../index.html" class="footer-top">Portfolio</a>
+    </div>
+  </footer>
+  <script src="../js/case.js"></script>
+</body>
+</html>
