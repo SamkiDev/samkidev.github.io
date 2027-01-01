@@ -57,11 +57,11 @@
     root.setAttribute("data-theme", theme);
     var next = theme === "dark" ? "light" : "dark";
     themeBtn.setAttribute("aria-label", "Switch to " + next + " theme");
-    var bg = theme === "dark" ? "#1C1D20" : "#F2F4F1";
+    var bg = theme === "dark" ? "#121614" : "#F4F1EA";
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", bg); });
     if (save) { try { localStorage.setItem("theme", theme); } catch (e) {} }
   }
-  applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
   themeBtn.addEventListener("click", function () {
     applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
   });
@@ -148,10 +148,11 @@
         })
       ]);
     }
-    // No screenshot yet (concepts): a drawn placeholder, clearly not a fake screenshot
-    return el("div", { class: "card-media card-media-concept", "aria-hidden": "true" }, [
-      el("span", { class: "concept-mark", text: "Concept" }),
-      el("span", { class: "concept-sub", text: "Build not started" })
+    var plain = p.status === "concept" ? "Concept" : p.title;
+    var sub = p.status === "concept" ? "Build not started" : "No public screenshot yet";
+    return el("div", { class: "card-media card-media-plain", "aria-hidden": "true" }, [
+      el("span", { class: "plain-mark", text: plain }),
+      el("span", { class: "plain-sub", text: sub })
     ]);
   }
 
@@ -439,13 +440,6 @@
     items.forEach(function (it) {
       ul.appendChild(el("li", null, [el("strong", { text: it[0] }), el("span", { text: it[1] })]));
     });
-
-    var track = $("marquee-track");
-    var names = Object.keys(tech);
-    [0, 1].forEach(function () {
-      var row = el("ul", { class: "marquee-row" }, names.map(function (n) { return el("li", { text: n }); }));
-      track.appendChild(row);
-    });
   })();
 
   /* ---------- Hero parallax ---------- */
@@ -469,7 +463,7 @@
   $("year").textContent = String(new Date().getFullYear());
   renderFilters();
   renderProjects();
-  document.querySelectorAll(".section-head, .about-grid > *, .achievement, .contact-grid > *").forEach(function (n) {
+  document.querySelectorAll(".section-head, .about-grid > *, .skill-card, .achievement, .contact-grid > *").forEach(function (n) {
     n.classList.add("reveal");
   });
   observeReveals(document);

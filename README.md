@@ -1,6 +1,6 @@
 # samkidev.github.io
 
-Personal portfolio of Samalani Maluwa (SamkiDev). Plain HTML, CSS and JavaScript: no build step, no dependencies.
+Personal portfolio of Samalani Maluwa. Plain HTML, CSS and JavaScript: no build step, no dependencies.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Then open http://localhost:8790.
 | Projects (add one object per project) | `js/projects.js` |
 | Emails, LinkedIn, form endpoint, live status line, profile photo | `js/config.js` |
 | Colours (palette as CSS variables) | top of `css/styles.css` |
-| About text, achievements | `index.html` |
+| About text, skills, achievements | `index.html` |
 | Social preview image | `tools/og-image.html`, rendered to `assets/og-image.png` by `tools/make-og.js` |
 
 **Profile photo:** save it as `assets/profile.jpg` (portrait, about 960×1200), then set `profilePhoto: "assets/profile.jpg"` in `js/config.js`.
@@ -29,7 +29,7 @@ Then open http://localhost:8790.
 `tools/test.js` checks 390px and 1440px in both themes: console errors, horizontal scroll, menu, project modals (Esc, close button, backdrop), filters, form validation, links, SEO files, the photo spot, and axe accessibility rules. Playwright is not a dependency of the site; point `NODE_PATH` at an existing install while the site runs locally:
 
 ```bash
-NODE_PATH=../evans-photography/node_modules node tools/test.js
+NODE_PATH=/tmp/pw/node_modules node tools/test.js
 ```
 
 ## Publish (GitHub Pages)
