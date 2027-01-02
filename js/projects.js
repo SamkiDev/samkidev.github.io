@@ -125,7 +125,7 @@ window.PROJECTS = [
     context: "Tutoring-centre management for Grades 9–12",
     year: 2026,
     summary:
-      "A tutoring-centre app for learners, parents and teachers. It keeps learner records, creates monthly fees, records payments, and lets families pay online through Peach Payments in sandbox mode.",
+      "I designed and built this tutoring-centre app for learners, parents and teachers. It keeps learner records, creates monthly fees, records payments, and lets families pay online through Peach Payments in sandbox mode.",
     highlights: [
       "Learner records for Grades 9–12, with automatic monthly fees and overdue status worked out on the server",
       "Teacher-entered EFT, debit-order and cash payments, plus Peach Payments hosted checkout in sandbox",
@@ -136,7 +136,7 @@ window.PROJECTS = [
     honesty:
       "Live on Render. Online payments use the Peach Payments sandbox, so no real card charges are taken. The GitHub repository is private.",
     stack: ["React", "TypeScript", "Vite", "Python", "FastAPI", "Neon Postgres", "Peach Payments", "Docker", "Render", "Vitest"],
-    team: "Repository commits are from Samalani Maluwa and Tebogo Sasa",
+    team: "Designed and built by Samalani Maluwa",
     caseStudy: "projects/cms-tutorials.html",
     image: {
       src: "assets/projects/cms-tutorials",
